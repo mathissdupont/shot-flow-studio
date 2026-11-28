@@ -42,6 +42,6 @@ Web'de düzenledikten sonra yalnızca `index.html` güncellenirse depodaki `proj
 
 ## Kapsam
 
-Örnek içerik 9 aşama ve 22 adım içerir. Reçete, sağlık iddiası, teknik üretim sınırı veya tamamlanmış analiz sonucu sunmaz. Kalite aracı isimleri, o analizin tamamlandığı anlamına gelmez. Düzenleme ekranı yerel bir araçtır; kimlik doğrulamalı ortak çalışma sistemi değildir. Site üzerinden GitHub'a otomatik yazılmaz.
+Örnek içerik 9 aşama ve 23 adım içerir. Reçete, sağlık iddiası, teknik üretim sınırı veya tamamlanmış analiz sonucu sunmaz. Kalite aracı isimleri, o analizin tamamlandığı anlamına gelmez. Düzenleme ekranı yerel bir araçtır; kimlik doğrulamalı ortak çalışma sistemi değildir. Site üzerinden GitHub'a otomatik yazılmaz.
 
 HTML dosyası dış kitaplık, CDN, font veya sunucu kullanmaz; internet olmadan da açılır. Proje verileri tarayıcıdan haricî bir servise gönderilmez. GitHub'da yayımladığınız dosyalar seçtiğiniz deponun ve Pages yayınının erişim koşullarına tabidir.

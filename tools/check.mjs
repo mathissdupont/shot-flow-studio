@@ -8,7 +8,7 @@ const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new vm.Script(script);
 const data = JSON.parse(html.match(/<script id="project-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
-assert.equal(data.nodes.length, 22);
+assert.equal(data.nodes.length, 23);
 assert.equal(data.phases.length, 9);
 assert.equal(data.variants.length, 3);
 assert(!html.includes('src="http'));
