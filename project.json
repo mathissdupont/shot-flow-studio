@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "title": "SHOT / Akış Atölyesi",
+  "subtitle": "Vitamin destekli shot · Düzenlenebilir proje taslağı",
+  "variants": ["Shot A", "Shot B", "Shot C"],
+  "phases": [
+    {"id":"p1","title":"Ürün geliştirme","color":"#8d3563"},
+    {"id":"p2","title":"Planlama ve tedarik","color":"#b06923"},
+    {"id":"p3","title":"Malzeme kabulü","color":"#96751c"},
+    {"id":"p4","title":"Üretime hazırlık","color":"#7755a3"},
+    {"id":"p5","title":"Karışım ve dolum","color":"#426d9c"},
+    {"id":"p6","title":"Kalite değerlendirmesi","color":"#277984"},
+    {"id":"p7","title":"Paketleme ve depolama","color":"#257361"},
+    {"id":"p8","title":"Sipariş ve dağıtım","color":"#42783d"},
+    {"id":"p9","title":"Geri bildirim ve iyileştirme","color":"#6d713a"}
+  ],
+  "nodes": [
+    {"id":"n1","phase":"p1","title":"Ürün fikri ve hedef müşteri","type":"process","description":"Üç shot çeşidinin adını, hedef müşterisini ve kullanım amacını açıklayın. Bunlar taslak alanlarıdır.","owner":"Ürün ekibi","tool":"Müşteri gereksinimleri","next":"n2"},
+    {"id":"n2","phase":"p1","title":"Formül ve ambalaj taslağı","type":"process","description":"Kesinleşen bileşenleri, ambalajı ve kaynakları buraya ekleyin. Kafein ve vitamin miktarları henüz tanımlanmadı.","owner":"Ürün ekibi","tool":"Tasarım FMEA","next":"n3"},
+    {"id":"n3","phase":"p1","title":"Ürün taslağı onaylandı mı?","type":"decision","description":"Onay ölçütlerini ve dayanaklarını tanımlayın. Revizyon gerektiğinde formül taslağına dönülür.","owner":"Proje ekibi","tool":"Karar matrisi","next":"n4","alternative":"n2","yesLabel":"Evet","noLabel":"Revizyon"},
+    {"id":"n4","phase":"p2","title":"Talep ve kapasite planı","type":"process","description":"Öngörülen talebi ve üretim kapasitesini belirtin. Varsayımsal değerleri ayrıca işaretleyin.","owner":"Planlama","tool":"Talep tahmini","next":"n5"},
+    {"id":"n5","phase":"p2","title":"Tedarikçi ve maliyet değerlendirmesi","type":"process","description":"Hammadde ve ambalaj tedarikçilerini, birim maliyetleri ve teslim koşullarını karşılaştırın.","owner":"Satın alma","tool":"Maliyet analizi","next":"n6"},
+    {"id":"n6","phase":"p2","title":"Satın alma ve teslim planı","type":"process","description":"Sipariş, görev dağılımı ve olası gecikmeler için B planını ekleyin.","owner":"Satın alma","tool":"Risk planı","next":"n7"},
+    {"id":"n7","phase":"p3","title":"Malzeme ve belge kontrolü","type":"process","description":"Giriş kontrolünde hangi kayıt ve belgelerin inceleneceğini açıklayın.","owner":"Kalite ekibi","tool":"Kontrol çizelgesi","next":"n8"},
+    {"id":"n8","phase":"p3","title":"Giriş kontrolü uygun mu?","type":"decision","description":"Kabul ve ret ölçütlerini araştırmayla belirleyin. Uygunsuz malzeme için izlenecek yolu açıklayın.","owner":"Kalite ekibi","tool":"Kabul kontrolü","next":"n9","alternative":"n5","yesLabel":"Uygun","noLabel":"Tedarikçiye dön"},
+    {"id":"n9","phase":"p3","title":"Depolama ve parti kaydı","type":"process","description":"Saklama koşulları ve izlenebilirlik kayıtlarını tanımlayın. Bu taslak sayısal saklama sınırı içermez.","owner":"Depo","tool":"İzlenebilirlik","next":"n10"},
+    {"id":"n10","phase":"p4","title":"Hat ve ekipman hazırlığı","type":"process","description":"Ürün ve ekipmana uygun hazırlık/temizlik yöntemini kaynaklarıyla açıklayın.","owner":"Üretim","tool":"İş talimatı","next":"n11"},
+    {"id":"n11","phase":"p4","title":"Hazırlık kontrolü tamam mı?","type":"decision","description":"Üretime başlama onayını kimin ve hangi kayıtla vereceğini tanımlayın.","owner":"Kalite ekibi","tool":"Kontrol listesi","next":"n12","alternative":"n10","yesLabel":"Evet","noLabel":"Tekrar hazırla"},
+    {"id":"n12","phase":"p5","title":"Bileşenlerin tartımı ve karıştırılması","type":"process","description":"Seçilen shot çeşidine ait reçete, işlem sırası ve ölçüm kayıtlarını ekleyin.","owner":"Üretim","tool":"Süreç akış şeması","next":"n13"},
+    {"id":"n13","phase":"p5","title":"Seçilen işleme yöntemi","type":"process","description":"Formüle ve ambalaja uygun üretim/koruma yöntemi araştırma sonrasında bu alana yazılacak.","owner":"Üretim","tool":"Süreç risk analizi","next":"n14"},
+    {"id":"n14","phase":"p5","title":"Dolum ve kapatma","type":"process","description":"Dolum miktarı ve kapatma kontrollerini açıklayın. Ölçüm tablosuna veya ilgili slayda bağlantı ekleyebilirsiniz.","owner":"Üretim","tool":"Histogram / kontrol grafiği","next":"n15"},
+    {"id":"n15","phase":"p6","title":"Numune ve analiz kayıtları","type":"process","description":"Yapılacak analizleri, numune planını ve sonuç kayıtlarını belirtin. Yapılmayan testleri yapılmış gibi sunmayın.","owner":"Kalite ekibi","tool":"Örnekleme planı","next":"n16"},
+    {"id":"n16","phase":"p6","title":"Sonuçlar kabul ölçütlerine uygun mu?","type":"decision","description":"Ölçütlerin kaynağını belirtin. Uygunsuz parti için ayırma ve değerlendirme sürecini açıklayın.","owner":"Kalite ekibi","tool":"Uygunsuzluk değerlendirmesi","next":"n17","alternative":"n12","yesLabel":"Uygun","noLabel":"Değerlendir"},
+    {"id":"n17","phase":"p7","title":"Etiket ve ambalaj kontrolü","type":"process","description":"Ürün adı, parti bilgisi ve doğrulanmış etiket içeriğini kontrol eden adımları yazın.","owner":"Paketleme","tool":"Hata kontrol çizelgesi","next":"n18"},
+    {"id":"n18","phase":"p7","title":"Mamul depolama","type":"process","description":"Ürüne uygun depolama koşullarını ve stok takibini açıklayın.","owner":"Depo","tool":"Stok planı","next":"n19"},
+    {"id":"n19","phase":"p8","title":"Sipariş ve sevkiyat hazırlığı","type":"process","description":"Siparişin alınması, ürün seçimi ve sevkiyat kontrollerini tanımlayın.","owner":"Satış / lojistik","tool":"Görev planı","next":"n20"},
+    {"id":"n20","phase":"p8","title":"Teslimat kaydı","type":"process","description":"Teslimat süresi ve karşılaşılan sorunların nasıl kaydedileceğini belirtin.","owner":"Lojistik","tool":"Performans takibi","next":"n21"},
+    {"id":"n21","phase":"p9","title":"Müşteri geri bildirimi","type":"process","description":"Anket veya gerçek müşteri şikâyetlerinden elde edilen bulguları kaynaklarıyla ekleyin.","owner":"Müşteri ilişkileri","tool":"Pareto analizi","next":"n22"},
+    {"id":"n22","phase":"p9","title":"Neden analizi ve iyileştirme","type":"process","description":"Seçilen kalite sorununu, nedenlerini ve önerilen iyileştirmeyi açıklayın. Gerçek ve simülasyon verilerini ayırın.","owner":"Proje ekibi","tool":"Balık kılçığı / 5 Neden","next":"n1"}
+  ]
+}
