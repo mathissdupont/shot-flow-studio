@@ -4,6 +4,18 @@
 
 Başlangıç içeriği, depodaki `flowchart.drawio` dosyasından aktarılmıştır: **9 aşama, 35 adım ve 39 bağlantı**. `index.html` doğrudan kullanıma hazırdır. İşlem kutularındaki alternatif bağlantılar da gösterilir; karantina adımından belge kontrolüne geri dönülebilir.
 
+## Kendi dosyanızı yükleme
+
+1. Üst menüden **Dosya yükle** düğmesine basın.
+2. Kendi `.drawio` veya Draw.io’dan kaydedilmiş `.xml` dosyanızı seçin. Şema ayrı bir görüntüleme ekranında açılır; mevcut proje taslağınız değişmez.
+3. Çok sayfalı dosyalarda **Sayfa** listesini kullanın. **Genişliğe sığdır**, **Tamamını sığdır** ve yakınlaştırma düğmeleriyle sunum yapın. Bir kutuya tıklayınca tam metni altta görünür; **SVG indir** ile açık sayfayı kaydedebilirsiniz.
+
+Normal ve sıkıştırılmış Draw.io dosyaları desteklenir. Görüntüleyici konumları, temel akış şekillerini, metinleri, renkleri ve okların kontrol noktalarını kullanır. Özel ikonlar/şekiller temel kutu olarak gösterilebilir; haricî görseller yüklenmez. Bu ekran görüntüleme içindir; Draw.io dosyasını düzenlemek için kendi Draw.io düzenleyicinizi kullanın. **Kapat** mevcut projenize döner; **Yüklenen şema** dosyayı aynı oturumda yeniden açar.
+
+Dosya boyutu en fazla 2 MB, sıkıştırma açıldıktan sonra toplam içerik en fazla 8 MB, sayfa sayısı en fazla 30 ve her sayfa en fazla 5.000 öğe olabilir. Dosya tarayıcıda işlenir; sunucuya yüklenmez ve sayfa yenilenince yeniden seçilmelidir. Diğer ziyaretçilerin ekranı değişmez.
+
+Aynı düğmeden uygulamanın daha önce dışa aktardığı `project.json` yedeği de yüklenebilir. JSON içe aktarımı onaydan sonra düzenlenebilir tarayıcı taslağının yerine geçer; kendi verinizi korumak için önce dışa aktarın.
+
 ## Draw.io kaynağını güncelleme
 
 `flowchart.drawio` kaynak dosyası, `project.json` düzenlenebilir uygulama verisi, `template.html` ise web şablonudur. Draw.io dosyasını değiştirdikten sonra proje klasöründe çalıştırın:
@@ -46,6 +58,7 @@ Güncellemek için web ekranından **Dışa aktar → Güncel siteyi indir** se�
 - **Jupyter kaynağını indir:** Güncel veriyi ve web şablonunu içinde taşıyan bağımsız `proje.ipynb`. Jupyter'de hücreleri sırayla çalıştırmak yeni `index.html` ve `project.json` üretir. İnternet veya ek Python paketi gerekmez.
 - Depodaki başlangıç `proje.ipynb` dosyası `project.json` ve `template.html` dosyalarını okuyarak aynı siteyi üretir. Proje klasöründe çalıştırın.
 - Terminalden aynı notebook'un build hücresini çalıştırmak için: `python tools/build.py`.
+- Kontroller: `node tools/check.mjs`. Dosya yükleme ve tarayıcı kontrolleri için `node tools/check_browser.mjs`; gerekirse Chrome/Chromium konumunu `SHOT_CHROME` ortam değişkeniyle belirtin. Ek npm paketi gerekmez.
 
 Web'de düzenledikten sonra yalnızca `index.html` güncellenirse depodaki `project.json` eski kalır. Jupyter ile yeniden üretmeyi planlıyorsanız **veriyi de indirip depoda güncelleyin** veya web'den indirdiğiniz bağımsız notebook'u kullanın.
 
