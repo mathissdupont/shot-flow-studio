@@ -38,7 +38,7 @@ async function launch(name){
  }
  const evaluate=async expression=>{const response=await rpc('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,userGesture:true});assert(!response.exceptionDetails,JSON.stringify(response.exceptionDetails));return response.result.value};
  const wait=async expression=>{for(let i=0;i<240;i++){if(await evaluate(expression))return;await sleep(50)}throw Error('Timed out: '+expression)};
- const upload=async file=>{const {root}=await rpc('DOM.getDocument'),{nodeId}=await rpc('DOM.querySelector',{nodeId:root.nodeId,selector:'#import-file'});await rpc('DOM.setFileInputFiles',{nodeId,files:[file]});await wait("document.getElementById('drawio-dialog').open")};
+ const upload=async file=>{const {root}=await rpc('DOM.getDocument'),{nodeId}=await rpc('DOM.querySelector',{nodeId:root.nodeId,selector:'#import-file'});await rpc('DOM.setFileInputFiles',{nodeId,files:[file]});await wait("!document.getElementById('workshop-source').hidden");await evaluate("document.getElementById('workshop-original').click()");await wait("document.getElementById('drawio-dialog').open")};
  const setText=async text=>{await evaluate(`(()=>{const input=document.getElementById('drawio-text');input.value=${JSON.stringify(text)};input.dispatchEvent(new Event('input',{bubbles:true}))})()`)};
  const saved=()=>wait("document.getElementById('drawio-cloud-status').textContent.startsWith('Buluta kaydedildi')");
  await rpc('Runtime.enable');await rpc('Page.enable');await rpc('Fetch.enable',{patterns:[{urlPattern:'*'}]});
@@ -51,7 +51,10 @@ try{
  const link=await first.evaluate("document.getElementById('drawio-cloud-link').value");assert(link.includes('#cloud=')&&link.includes('&key='));assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM diagrams').get().n,1);
  await first.setText('Birinci cihaz düzenlemesi');await first.wait("document.querySelector('#drawio-svg [data-cell-id=a] title').textContent==='Birinci cihaz düzenlemesi'");await first.saved();
  assert(sqlite.prepare('SELECT xml FROM diagrams').get().xml.includes('Birinci cihaz düzenlemesi'));
- second=await launch('device-two');await second.navigate(link);await second.wait("document.getElementById('drawio-dialog').open&&document.getElementById('drawio-text')?.value==='Birinci cihaz düzenlemesi'");
+ await first.evaluate("document.getElementById('drawio-workshop').click();document.getElementById('edit-button').click();document.getElementById('node-owner').value='Paylaşılan sorumlu';document.getElementById('node-form').requestSubmit()");await first.saved();
+ const workshopLink=await first.evaluate("document.getElementById('workshop-link').value");assert(workshopLink.includes('view=workshop'));
+ second=await launch('device-two');await second.navigate(workshopLink);await second.wait("!document.getElementById('workshop-source').hidden&&document.getElementById('panel').textContent.includes('Paylaşılan sorumlu')");assert.equal(await second.evaluate("document.getElementById('drawio-dialog').open"),false,'Shared workshop links open in the screenshot-style view.');
+ await first.evaluate("document.getElementById('workshop-original').click()");await second.evaluate("document.getElementById('workshop-original').click()");
  await second.setText('İkinci cihazın güncel düzenlemesi');await second.wait("document.querySelector('#drawio-svg [data-cell-id=a] title').textContent.includes('İkinci cihazın')");await second.saved();
  await first.setText('Birinci cihazdaki çakışan değişiklik');await first.wait("!document.getElementById('drawio-cloud-fork').hidden");
  assert(sqlite.prepare('SELECT xml FROM diagrams').get().xml.includes('İkinci cihazın güncel düzenlemesi'),'Stale saves never overwrite another device.');

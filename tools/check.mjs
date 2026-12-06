@@ -29,6 +29,7 @@ const {api}=context;
 api.validate(data);
 assert.throws(()=>api.validate({...data,variants:['one']}));
 const broken=structuredClone(data);broken.nodes[0].next='missing';assert.throws(()=>api.validate(broken));
+const brokenExtra=structuredClone(data);brokenExtra.nodes[0].extraConnections=[{target:'missing',label:'Ek yol'}];assert.throws(()=>api.validate(brokenExtra));
 const unsafe=structuredClone(data);unsafe.nodes[0].link='javascript:alert(1)';assert.throws(()=>api.validate(unsafe));
 const edited=structuredClone(data);edited.title="İçerik ''' </script><img src=x>";edited.nodes[0].variantDetails={'1':'İkinci shot açıklaması'};
 api.validate(edited);
