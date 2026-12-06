@@ -1,0 +1,298 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Sayfa-1" id="xnbTOn-0ld6Hp7er4_0M">
+    <mxGraphModel dx="2141" dy="1107" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="TWiF4XaiX_zMzIca_rLq-6" edge="1" parent="1" source="TWiF4XaiX_zMzIca_rLq-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TWiF4XaiX_zMzIca_rLq-4" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_1;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="START" vertex="1">
+          <mxGeometry height="60" width="100" x="350" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="G9JLJqQwAPrisPn1PHuY-4" edge="1" parent="1" source="Eov1iS6pqYwYRSUu27Ba-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="G9JLJqQwAPrisPn1PHuY-3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Eov1iS6pqYwYRSUu27Ba-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;points=[[0,0,1,0,0],[0.25,0,1,0,0],[0.5,0,1,0,0],[0.75,0,1,0,0],[1,0,1,0,0],[0,0.25,1,0,0],[0,0.5,1,0,0],[0,0.75,1,0,0],[1,0.25,1,0,0],[1,0.5,1,0,0],[1,0.75,1,0,0],[0,1,1,0,0],[0.25,1,1,0,0],[0.5,1,1,0,0],[0.75,1,1,0,0],[1,1,1,0,0],[0.913793,0,0,0,0]];" value="&amp;nbsp;AR-GE&amp;nbsp;&lt;div&gt;Pazar ve müşteri gereksinimleri analiz edilerek ürün konsepti oluşturulur&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="192.5" x="303.75" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="G9JLJqQwAPrisPn1PHuY-6" edge="1" parent="1" source="G9JLJqQwAPrisPn1PHuY-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="G9JLJqQwAPrisPn1PHuY-5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="G9JLJqQwAPrisPn1PHuY-3" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="&lt;br&gt;&lt;p dir=&quot;ltr&quot;&gt;&lt;b&gt;Spesifikasyon Geliştirme&lt;/b&gt;&lt;/p&gt;&lt;p dir=&quot;ltr&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;Ürün reçetesi,&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt; ambalaj teknik özellikleri&amp;nbsp;&lt;/span&gt;&lt;/p&gt;&lt;p dir=&quot;ltr&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;ve raf ömrü kriterleri belirlenir&lt;/span&gt;&lt;/p&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="270" x="265" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="G9JLJqQwAPrisPn1PHuY-9" edge="1" parent="1" source="G9JLJqQwAPrisPn1PHuY-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="G9JLJqQwAPrisPn1PHuY-8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="G9JLJqQwAPrisPn1PHuY-5" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="sudenin yaptığı test" vertex="1">
+          <mxGeometry height="60" width="120" x="340" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="G9JLJqQwAPrisPn1PHuY-10" edge="1" parent="1" source="G9JLJqQwAPrisPn1PHuY-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="G9JLJqQwAPrisPn1PHuY-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="555" y="685" />
+              <mxPoint x="555" y="355" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-9" edge="1" parent="1" source="G9JLJqQwAPrisPn1PHuY-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.437;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="G9JLJqQwAPrisPn1PHuY-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="G9JLJqQwAPrisPn1PHuY-8" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="panel puanı n&amp;gt;=5 mi?" vertex="1">
+          <mxGeometry height="80" width="192.5" x="303.75" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="G9JLJqQwAPrisPn1PHuY-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="NO&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="500" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="G9JLJqQwAPrisPn1PHuY-16" edge="1" parent="1" source="G9JLJqQwAPrisPn1PHuY-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="G9JLJqQwAPrisPn1PHuY-15" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="G9JLJqQwAPrisPn1PHuY-12" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="&lt;br&gt;Kalite Kriterlerinin Tanımlanması&lt;div&gt;fasoncuya gönderilecek ana belge&lt;br&gt;&lt;div&gt;üretimin ana belgesi&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="210" x="-20" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="G9JLJqQwAPrisPn1PHuY-14" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="YES&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="217" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-6" edge="1" parent="1" source="G9JLJqQwAPrisPn1PHuY-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CXghpya8LGuQHWCAI0yS-5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="G9JLJqQwAPrisPn1PHuY-15" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="Marka tasarımı" vertex="1">
+          <mxGeometry height="60" width="175" x="-2.5" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-49" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CXghpya8LGuQHWCAI0yS-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-5" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="Ambalaj tasarımı" vertex="1">
+          <mxGeometry height="110" width="150" x="10" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-13" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CXghpya8LGuQHWCAI0yS-12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-10" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="Fasoncu araştırması ve gizlilik sözleşmesi&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="25" y="1185" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-17" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CXghpya8LGuQHWCAI0yS-16" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-12" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="fizibilite and cost&amp;nbsp; analiz" vertex="1">
+          <mxGeometry height="60" width="120" x="25" y="1325" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-19" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CXghpya8LGuQHWCAI0yS-18" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-16" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="Tesis denetimi" vertex="1">
+          <mxGeometry height="60" width="120" x="25" y="1465" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-20" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CXghpya8LGuQHWCAI0yS-10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="1635" />
+              <mxPoint x="200" y="1230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-23" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CXghpya8LGuQHWCAI0yS-22" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-18" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="Denetim yeterli mi ?" vertex="1">
+          <mxGeometry height="140" width="150" x="10" y="1590" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="NO&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="120" y="1620" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-25" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CXghpya8LGuQHWCAI0yS-24" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-22" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="imzalı sözleşmeler" vertex="1">
+          <mxGeometry height="110" width="175" x="-2.5" y="1830" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-27" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CXghpya8LGuQHWCAI0yS-26" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-24" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="pilot üretim" vertex="1">
+          <mxGeometry height="60" width="120" x="25" y="2065" as="geometry" />
+        </mxCell>
+        <mxCell id="fiqQq_olno6sentyyfcR-7" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CXghpya8LGuQHWCAI0yS-35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-55" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-54" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-26" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="pilot üretim yeterli mi?&lt;div&gt;uygun mu?&lt;/div&gt;&lt;div&gt;spesifikasyon liömitleri yetti mi&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="120" x="-15" y="2210" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-43" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CXghpya8LGuQHWCAI0yS-42" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="ana anlaşma&lt;div&gt;numune verisi gelsin&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="25" y="2415" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-46" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CXghpya8LGuQHWCAI0yS-45" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-23" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" x="-0.0118" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="2600" />
+              <mxPoint x="80" y="2600" />
+            </Array>
+            <mxPoint x="80" y="2480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-42" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="xbar" vertex="1">
+          <mxGeometry height="80" width="80" x="210" y="2405" as="geometry" />
+        </mxCell>
+        <mxCell id="fiqQq_olno6sentyyfcR-5" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-45" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="fiqQq_olno6sentyyfcR-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-45" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="sızdırmazlık test sonuçları ve sevk irsaliyesi" vertex="1">
+          <mxGeometry height="60" width="120" x="360" y="2415" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-2" edge="1" parent="1" source="CXghpya8LGuQHWCAI0yS-47" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CXghpya8LGuQHWCAI0yS-47" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="talep tahmini" vertex="1">
+          <mxGeometry height="60" width="120" x="790" y="2415" as="geometry" />
+        </mxCell>
+        <mxCell id="fiqQq_olno6sentyyfcR-6" edge="1" parent="1" source="fiqQq_olno6sentyyfcR-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="CXghpya8LGuQHWCAI0yS-47">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fiqQq_olno6sentyyfcR-2" parent="1" style="shape=parallelogram;html=1;strokeWidth=2;perimeter=parallelogramPerimeter;whiteSpace=wrap;rounded=1;arcSize=12;size=0.23;" value="spesification limitleri&amp;nbsp;&lt;div&gt;verildi nda imzanlandı&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="213.75" x="520" y="2410" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-4" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-1" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="aylık sop hazırlandı&amp;nbsp;&lt;div&gt;sürecin hatasız yürütülmesi&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="990" y="2415" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-8" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-3" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="raw materialler fasoncuya gelir ve karantinaya alınır" vertex="1">
+          <mxGeometry height="60" width="120" x="1190" y="2415" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-10" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-19" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-18" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-7" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="belgeler tam mı ?&lt;div&gt;coa ya uygyun mu?&lt;/div&gt;" vertex="1">
+          <mxGeometry height="175" width="160" x="1170" y="2170" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-12" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-15" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-9" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="karantina ya da bekleme" vertex="1">
+          <mxGeometry height="60" width="120" x="1430" y="2227.5" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-14" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-20" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-18">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1690" y="2002.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-11" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="sorun düzeldi mi?" vertex="1">
+          <mxGeometry height="80" width="80" x="1650" y="2217.5" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-13" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="hammadde iade&amp;nbsp;" vertex="1">
+          <mxGeometry height="60" width="120" x="1790" y="2227.5" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-16" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="NO&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1370" y="2230" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="NO&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1720" y="2217.5" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-30" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-29" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-18" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="paketleme" vertex="1">
+          <mxGeometry height="60" width="120" x="1190" y="1972.5" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="YES&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="100" y="1760" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-22" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="YES&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="100" y="2360" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="YES&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="310" y="2420" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-25" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="NO&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="160" y="2560" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-26" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="YES&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1280" y="2090" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-27" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="YES&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1690" y="2095" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-32" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-31" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-29" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="müşteriye teslim" vertex="1">
+          <mxGeometry height="60" width="120" x="1190" y="1832.5" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-34" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-33" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-31" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="geri bildirim toplama" vertex="1">
+          <mxGeometry height="60" width="120" x="1190" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-37" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-36" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-42" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-41" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-33" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="şikayet ve iade var mı&amp;nbsp;" vertex="1">
+          <mxGeometry height="182.5" width="175" x="1155" y="1290" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-48" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1242.5" y="809.9999999999998" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-36" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="boş şie ve iade" vertex="1">
+          <mxGeometry height="60" width="120" x="1182.5" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-57" edge="1" parent="1" source="eYIIGPJ_t-ovi0ubTtEK-41" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="eYIIGPJ_t-ovi0ubTtEK-56" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-41" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="müşteri memnuniyetini arttırma" vertex="1">
+          <mxGeometry height="60" width="120" x="1560" y="1350" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-45" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="YES&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1440" y="1350" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-46" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="NO&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="1270" y="1210" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-47" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_1;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="end" vertex="1">
+          <mxGeometry height="60" width="100" x="1193" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-54" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="fasoncu mu içerik mi" vertex="1">
+          <mxGeometry height="80" width="80" x="205" y="2230" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-56" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;shadow=1;" value="FMEA yapılır&lt;div&gt;fishbone&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="1760" y="1350" as="geometry" />
+        </mxCell>
+        <mxCell id="eYIIGPJ_t-ovi0ubTtEK-59" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="bize veri gönermesi" vertex="1">
+          <mxGeometry height="30" width="60" x="590" y="2540" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

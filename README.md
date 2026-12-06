@@ -2,6 +2,24 @@
 
 Üç shot çeşidi için tıklanabilir, düzenlenebilir kalite mühendisliği akış şeması. Kullanıcılar için Jupyter bilgisi gerekmez. Proje kaynak notebook'u içerir.
 
+Başlangıç içeriği, depodaki `flowchart.drawio` dosyasından aktarılmıştır: **9 aşama, 35 adım ve 39 bağlantı**. `index.html` doğrudan kullanıma hazırdır. İşlem kutularındaki alternatif bağlantılar da gösterilir; karantina adımından belge kontrolüne geri dönülebilir.
+
+## Draw.io kaynağını güncelleme
+
+`flowchart.drawio` kaynak dosyası, `project.json` düzenlenebilir uygulama verisi, `template.html` ise web şablonudur. Draw.io dosyasını değiştirdikten sonra proje klasöründe çalıştırın:
+
+```powershell
+python tools/import_drawio.py
+python tools/build.py
+node tools/check.mjs
+```
+
+İlk komut `project.json` dosyasını kaynak şemadan yeniden oluşturur; web'de veya JSON'da yaptığınız düzenlemeleri korumak için önce yedek alın. Kutular eklenir veya silinirse `tools/import_drawio.py` içindeki aşama eşleştirmesini de güncelleyin. Tanımsız kutu veya hedefi belirsiz ok bulunduğunda aktarım hata verir.
+
+Aktarımda özgün kutu metinleri ve kimlikleri korunur; başlıkların yazımı sunum için düzenlenmiştir. Aşama grupları okunabilirlik için eklenmiştir. Ayrı metin kutularında duran YES/NO etiketleri ilgili karar yollarına bağlanmıştır. Kutulara uzanan ancak XML'de hedefi yazılmamış üç ok, START → AR-GE, Xbar / Hayır → ana anlaşma ve boş şişe/iade → END olarak eşleştirilmiştir.
+
+Kaynakta **“Fasoncu mu, içerik mi?” kararının çıkışları** ve **FMEA / balık kılçığı adımının devamı** çizilmemiştir. Bu iki adımın açıklamasında eksik bağlantı notu bulunur; hedefleri Düzenle ekranından belirleyebilirsiniz. Kaynaktaki panel puanı eşiği aynen aktarılmıştır; şema, testlerin tamamlandığı anlamına gelmez. Shot isimleri kaynakta bulunmadığından Shot A/B/C olarak bırakılmıştır.
+
 ## Hızlı kullanım
 
 1. `index.html` dosyasını tarayıcıda açın.
@@ -42,6 +60,6 @@ Web'de düzenledikten sonra yalnızca `index.html` güncellenirse depodaki `proj
 
 ## Kapsam
 
-Örnek içerik 9 aşama ve 23 adım içerir. Reçete, sağlık iddiası, teknik üretim sınırı veya tamamlanmış analiz sonucu sunmaz. Kalite aracı isimleri, o analizin tamamlandığı anlamına gelmez. Düzenleme ekranı yerel bir araçtır; kimlik doğrulamalı ortak çalışma sistemi değildir. Site üzerinden GitHub'a otomatik yazılmaz.
+İçerik, kaynak Draw.io şemasındaki ürün geliştirme, fasoncu seçimi, pilot üretim, hammadde kabulü, paketleme, teslimat ve geri bildirim akışını içerir. Reçete, sağlık iddiası veya tamamlanmış analiz sonucu sunmaz. Kalite aracı isimleri, o analizin tamamlandığı anlamına gelmez. Düzenleme ekranı yerel bir araçtır; kimlik doğrulamalı ortak çalışma sistemi değildir. Site üzerinden GitHub'a otomatik yazılmaz.
 
 HTML dosyası dış kitaplık, CDN, font veya sunucu kullanmaz; internet olmadan da açılır. Proje verileri tarayıcıdan haricî bir servise gönderilmez. GitHub'da yayımladığınız dosyalar seçtiğiniz deponun ve Pages yayınının erişim koşullarına tabidir.

@@ -1,42 +1,607 @@
 {
   "schemaVersion": 1,
-  "title": "SHOT / Akış Atölyesi",
-  "subtitle": "Vitamin destekli shot · Düzenlenebilir proje taslağı",
-  "variants": ["Shot A", "Shot B", "Shot C"],
+  "title": "SHOT / Ürün ve Fason Üretim Akışı",
+  "subtitle": "flowchart.drawio · Ürün geliştirmeden müşteri geri bildirimine",
+  "variants": [
+    "Shot A",
+    "Shot B",
+    "Shot C"
+  ],
   "phases": [
-    {"id":"p1","title":"Ürün geliştirme","color":"#8d3563"},
-    {"id":"p2","title":"Planlama ve tedarik","color":"#b06923"},
-    {"id":"p3","title":"Malzeme kabulü","color":"#96751c"},
-    {"id":"p4","title":"Üretime hazırlık","color":"#7755a3"},
-    {"id":"p5","title":"Karışım ve dolum","color":"#426d9c"},
-    {"id":"p6","title":"Kalite değerlendirmesi","color":"#277984"},
-    {"id":"p7","title":"Paketleme ve depolama","color":"#257361"},
-    {"id":"p8","title":"Sipariş ve dağıtım","color":"#42783d"},
-    {"id":"p9","title":"Geri bildirim ve iyileştirme","color":"#6d713a"}
+    {
+      "id": "p1",
+      "title": "Ürün geliştirme",
+      "color": "#8d3563"
+    },
+    {
+      "id": "p2",
+      "title": "Marka ve ambalaj",
+      "color": "#b06923"
+    },
+    {
+      "id": "p3",
+      "title": "Fasoncu seçimi ve denetim",
+      "color": "#96751c"
+    },
+    {
+      "id": "p4",
+      "title": "Pilot üretim ve onay",
+      "color": "#7755a3"
+    },
+    {
+      "id": "p5",
+      "title": "Talep ve operasyon planlama",
+      "color": "#426d9c"
+    },
+    {
+      "id": "p6",
+      "title": "Hammadde kabulü ve kontrol",
+      "color": "#277984"
+    },
+    {
+      "id": "p7",
+      "title": "Paketleme",
+      "color": "#257361"
+    },
+    {
+      "id": "p8",
+      "title": "Teslimat",
+      "color": "#42783d"
+    },
+    {
+      "id": "p9",
+      "title": "Geri bildirim ve iyileştirme",
+      "color": "#6d713a"
+    }
   ],
   "nodes": [
-    {"id":"n1","phase":"p1","title":"Ürün fikri ve hedef müşteri","type":"process","description":"Üç shot çeşidinin adını, hedef müşterisini ve kullanım amacını açıklayın. Bunlar taslak alanlarıdır.","owner":"Ürün ekibi","tool":"Müşteri gereksinimleri","next":"n2"},
-    {"id":"n2","phase":"p1","title":"Formül ve ambalaj taslağı","type":"process","description":"Kesinleşen bileşenleri, ambalajı ve kaynakları buraya ekleyin. Kafein ve vitamin miktarları henüz tanımlanmadı.","owner":"Ürün ekibi","tool":"Tasarım FMEA","next":"n3"},
-    {"id":"n3","phase":"p1","title":"Ürün taslağı onaylandı mı?","type":"decision","description":"Onay ölçütlerini ve dayanaklarını tanımlayın. Revizyon gerektiğinde formül taslağına dönülür.","owner":"Proje ekibi","tool":"Karar matrisi","next":"n4","alternative":"n2","yesLabel":"Evet","noLabel":"Revizyon"},
-    {"id":"n4","phase":"p2","title":"Talep ve kapasite planı","type":"process","description":"Öngörülen talebi ve üretim kapasitesini belirtin. Varsayımsal değerleri ayrıca işaretleyin.","owner":"Planlama","tool":"Talep tahmini","next":"n5"},
-    {"id":"n5","phase":"p2","title":"Tedarikçi ve maliyet değerlendirmesi","type":"process","description":"Hammadde ve ambalaj tedarikçilerini, birim maliyetleri ve teslim koşullarını karşılaştırın.","owner":"Satın alma","tool":"Maliyet analizi","next":"n6"},
-    {"id":"n6","phase":"p2","title":"Satın alma ve teslim planı","type":"process","description":"Sipariş, görev dağılımı ve olası gecikmeler için B planını ekleyin.","owner":"Satın alma","tool":"Risk planı","next":"n7"},
-    {"id":"n7","phase":"p3","title":"Malzeme ve belge kontrolü","type":"process","description":"Giriş kontrolünde hangi kayıt ve belgelerin inceleneceğini açıklayın.","owner":"Kalite ekibi","tool":"Kontrol çizelgesi","next":"n8"},
-    {"id":"n8","phase":"p3","title":"Giriş kontrolü uygun mu?","type":"decision","description":"Kabul ve ret ölçütlerini araştırmayla belirleyin. Uygunsuz malzeme için izlenecek yolu açıklayın.","owner":"Kalite ekibi","tool":"Kabul kontrolü","next":"n9","alternative":"n5","yesLabel":"Uygun","noLabel":"Tedarikçiye dön"},
-    {"id":"n9","phase":"p3","title":"Depolama ve parti kaydı","type":"process","description":"Saklama koşulları ve izlenebilirlik kayıtlarını tanımlayın. Bu taslak sayısal saklama sınırı içermez.","owner":"Depo","tool":"İzlenebilirlik","next":"n10"},
-    {"id":"n10","phase":"p4","title":"Hat ve ekipman hazırlığı","type":"process","description":"Ürün ve ekipmana uygun hazırlık/temizlik yöntemini kaynaklarıyla açıklayın.","owner":"Üretim","tool":"İş talimatı","next":"n11"},
-    {"id":"n11","phase":"p4","title":"Hazırlık kontrolü tamam mı?","type":"decision","description":"Üretime başlama onayını kimin ve hangi kayıtla vereceğini tanımlayın.","owner":"Kalite ekibi","tool":"Kontrol listesi","next":"n12","alternative":"n10","yesLabel":"Evet","noLabel":"Tekrar hazırla"},
-    {"id":"n12","phase":"p5","title":"Bileşenlerin tartımı ve karıştırılması","type":"process","description":"Seçilen shot çeşidine ait reçete, işlem sırası ve ölçüm kayıtlarını ekleyin.","owner":"Üretim","tool":"Süreç akış şeması","next":"n13"},
-    {"id":"n13","phase":"p5","title":"Seçilen işleme yöntemi","type":"process","description":"Formüle ve ambalaja uygun üretim/koruma yöntemi araştırma sonrasında bu alana yazılacak.","owner":"Üretim","tool":"Süreç risk analizi","next":"n14"},
-    {"id":"n14","phase":"p5","title":"Dolum ve kapatma","type":"process","description":"Dolum miktarı ve kapatma kontrollerini açıklayın. Ölçüm tablosuna veya ilgili slayda bağlantı ekleyebilirsiniz.","owner":"Üretim","tool":"Histogram / kontrol grafiği","next":"n15"},
-    {"id":"n15","phase":"p6","title":"Numune ve analiz kayıtları","type":"process","description":"Yapılacak analizleri, numune planını ve sonuç kayıtlarını belirtin. Yapılmayan testleri yapılmış gibi sunmayın.","owner":"Kalite ekibi","tool":"Örnekleme planı","next":"n16"},
-    {"id":"n16","phase":"p6","title":"Sonuçlar kabul ölçütlerine uygun mu?","type":"decision","description":"Ölçütlerin kaynağını belirtin. Uygunsuz parti için ayırma ve değerlendirme sürecini açıklayın.","owner":"Kalite ekibi","tool":"Uygunsuzluk değerlendirmesi","next":"n17","alternative":"n16b","yesLabel":"Uygun","noLabel":"Uygun değil"},
-    {"id":"n16b","phase":"p6","title":"Uygunsuz partiyi ayır ve değerlendir","type":"process","description":"Partiyle ilgili kararı ve gerekçesini kayıt altına alma sürecini açıklayın. Yeniden işleme veya başka bir işlem otomatik varsayılmaz; uygun yol araştırma ve değerlendirme sonucunda tanımlanır.","owner":"Kalite ekibi","tool":"Uygunsuzluk kaydı"},
-    {"id":"n17","phase":"p7","title":"Etiket ve ambalaj kontrolü","type":"process","description":"Ürün adı, parti bilgisi ve doğrulanmış etiket içeriğini kontrol eden adımları yazın.","owner":"Paketleme","tool":"Hata kontrol çizelgesi","next":"n18"},
-    {"id":"n18","phase":"p7","title":"Mamul depolama","type":"process","description":"Ürüne uygun depolama koşullarını ve stok takibini açıklayın.","owner":"Depo","tool":"Stok planı","next":"n19"},
-    {"id":"n19","phase":"p8","title":"Sipariş ve sevkiyat hazırlığı","type":"process","description":"Siparişin alınması, ürün seçimi ve sevkiyat kontrollerini tanımlayın.","owner":"Satış / lojistik","tool":"Görev planı","next":"n20"},
-    {"id":"n20","phase":"p8","title":"Teslimat kaydı","type":"process","description":"Teslimat süresi ve karşılaşılan sorunların nasıl kaydedileceğini belirtin.","owner":"Lojistik","tool":"Performans takibi","next":"n21"},
-    {"id":"n21","phase":"p9","title":"Müşteri geri bildirimi","type":"process","description":"Anket veya gerçek müşteri şikâyetlerinden elde edilen bulguları kaynaklarıyla ekleyin.","owner":"Müşteri ilişkileri","tool":"Pareto analizi","next":"n22"},
-    {"id":"n22","phase":"p9","title":"Neden analizi ve iyileştirme","type":"process","description":"Seçilen kalite sorununu, nedenlerini ve önerilen iyileştirmeyi açıklayın. Gerçek ve simülasyon verilerini ayırın.","owner":"Proje ekibi","tool":"Balık kılçığı / 5 Neden","next":"n1"}
+    {
+      "id": "TWiF4XaiX_zMzIca_rLq-4",
+      "phase": "p1",
+      "title": "START",
+      "type": "process",
+      "description": "START",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "START",
+        "nextEdge": "TWiF4XaiX_zMzIca_rLq-6"
+      },
+      "next": "Eov1iS6pqYwYRSUu27Ba-1"
+    },
+    {
+      "id": "Eov1iS6pqYwYRSUu27Ba-1",
+      "phase": "p1",
+      "title": "AR-GE",
+      "type": "process",
+      "description": "AR-GE\nPazar ve müşteri gereksinimleri analiz edilerek ürün konsepti oluşturulur",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "AR-GE\nPazar ve müşteri gereksinimleri analiz edilerek ürün konsepti oluşturulur",
+        "nextEdge": "G9JLJqQwAPrisPn1PHuY-4"
+      },
+      "next": "G9JLJqQwAPrisPn1PHuY-3"
+    },
+    {
+      "id": "G9JLJqQwAPrisPn1PHuY-3",
+      "phase": "p1",
+      "title": "Spesifikasyon geliştirme",
+      "type": "process",
+      "description": "Spesifikasyon Geliştirme\nÜrün reçetesi, ambalaj teknik özellikleri\nve raf ömrü kriterleri belirlenir",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "Spesifikasyon Geliştirme\nÜrün reçetesi, ambalaj teknik özellikleri\nve raf ömrü kriterleri belirlenir",
+        "nextEdge": "G9JLJqQwAPrisPn1PHuY-6"
+      },
+      "next": "G9JLJqQwAPrisPn1PHuY-5"
+    },
+    {
+      "id": "G9JLJqQwAPrisPn1PHuY-5",
+      "phase": "p1",
+      "title": "Sude’nin yaptığı test",
+      "type": "process",
+      "description": "sudenin yaptığı test",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "sudenin yaptığı test",
+        "nextEdge": "G9JLJqQwAPrisPn1PHuY-9"
+      },
+      "next": "G9JLJqQwAPrisPn1PHuY-8"
+    },
+    {
+      "id": "G9JLJqQwAPrisPn1PHuY-8",
+      "phase": "p1",
+      "title": "Panel puanı n ≥ 5 mi?",
+      "type": "decision",
+      "description": "panel puanı n>=5 mi?",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "panel puanı n>=5 mi?",
+        "nextEdge": "CXghpya8LGuQHWCAI0yS-9",
+        "alternativeEdge": "G9JLJqQwAPrisPn1PHuY-10"
+      },
+      "yesLabel": "Evet",
+      "noLabel": "Hayır",
+      "next": "G9JLJqQwAPrisPn1PHuY-12",
+      "alternative": "G9JLJqQwAPrisPn1PHuY-3"
+    },
+    {
+      "id": "G9JLJqQwAPrisPn1PHuY-12",
+      "phase": "p1",
+      "title": "Kalite kriterlerinin tanımlanması",
+      "type": "process",
+      "description": "Kalite Kriterlerinin Tanımlanması\nfasoncuya gönderilecek ana belge\nüretimin ana belgesi",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "Kalite Kriterlerinin Tanımlanması\nfasoncuya gönderilecek ana belge\nüretimin ana belgesi",
+        "nextEdge": "G9JLJqQwAPrisPn1PHuY-16"
+      },
+      "next": "G9JLJqQwAPrisPn1PHuY-15"
+    },
+    {
+      "id": "G9JLJqQwAPrisPn1PHuY-15",
+      "phase": "p2",
+      "title": "Marka tasarımı",
+      "type": "process",
+      "description": "Marka tasarımı",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "Marka tasarımı",
+        "nextEdge": "CXghpya8LGuQHWCAI0yS-6"
+      },
+      "next": "CXghpya8LGuQHWCAI0yS-5"
+    },
+    {
+      "id": "CXghpya8LGuQHWCAI0yS-5",
+      "phase": "p2",
+      "title": "Ambalaj tasarımı",
+      "type": "process",
+      "description": "Ambalaj tasarımı",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "Ambalaj tasarımı",
+        "nextEdge": "eYIIGPJ_t-ovi0ubTtEK-49"
+      },
+      "next": "CXghpya8LGuQHWCAI0yS-10"
+    },
+    {
+      "id": "CXghpya8LGuQHWCAI0yS-10",
+      "phase": "p3",
+      "title": "Fasoncu araştırması ve gizlilik sözleşmesi",
+      "type": "process",
+      "description": "Fasoncu araştırması ve gizlilik sözleşmesi",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "Fasoncu araştırması ve gizlilik sözleşmesi",
+        "nextEdge": "CXghpya8LGuQHWCAI0yS-13"
+      },
+      "next": "CXghpya8LGuQHWCAI0yS-12"
+    },
+    {
+      "id": "CXghpya8LGuQHWCAI0yS-12",
+      "phase": "p3",
+      "title": "Fizibilite ve maliyet analizi",
+      "type": "process",
+      "description": "fizibilite and cost analiz",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "fizibilite and cost analiz",
+        "nextEdge": "CXghpya8LGuQHWCAI0yS-17"
+      },
+      "next": "CXghpya8LGuQHWCAI0yS-16"
+    },
+    {
+      "id": "CXghpya8LGuQHWCAI0yS-16",
+      "phase": "p3",
+      "title": "Tesis denetimi",
+      "type": "process",
+      "description": "Tesis denetimi",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "Tesis denetimi",
+        "nextEdge": "CXghpya8LGuQHWCAI0yS-19"
+      },
+      "next": "CXghpya8LGuQHWCAI0yS-18"
+    },
+    {
+      "id": "CXghpya8LGuQHWCAI0yS-18",
+      "phase": "p3",
+      "title": "Denetim yeterli mi?",
+      "type": "decision",
+      "description": "Denetim yeterli mi ?",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "Denetim yeterli mi ?",
+        "nextEdge": "CXghpya8LGuQHWCAI0yS-23",
+        "alternativeEdge": "CXghpya8LGuQHWCAI0yS-20"
+      },
+      "yesLabel": "Evet",
+      "noLabel": "Hayır",
+      "next": "CXghpya8LGuQHWCAI0yS-22",
+      "alternative": "CXghpya8LGuQHWCAI0yS-10"
+    },
+    {
+      "id": "CXghpya8LGuQHWCAI0yS-22",
+      "phase": "p3",
+      "title": "İmzalı sözleşmeler",
+      "type": "process",
+      "description": "imzalı sözleşmeler",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "imzalı sözleşmeler",
+        "nextEdge": "CXghpya8LGuQHWCAI0yS-25"
+      },
+      "next": "CXghpya8LGuQHWCAI0yS-24"
+    },
+    {
+      "id": "CXghpya8LGuQHWCAI0yS-24",
+      "phase": "p4",
+      "title": "Pilot üretim",
+      "type": "process",
+      "description": "pilot üretim",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "pilot üretim",
+        "nextEdge": "CXghpya8LGuQHWCAI0yS-27"
+      },
+      "next": "CXghpya8LGuQHWCAI0yS-26"
+    },
+    {
+      "id": "CXghpya8LGuQHWCAI0yS-26",
+      "phase": "p4",
+      "title": "Pilot üretim ve spesifikasyon limitleri uygun mu?",
+      "type": "decision",
+      "description": "pilot üretim yeterli mi?\nuygun mu?\nspesifikasyon liömitleri yetti mi",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "pilot üretim yeterli mi?\nuygun mu?\nspesifikasyon liömitleri yetti mi",
+        "nextEdge": "fiqQq_olno6sentyyfcR-7",
+        "alternativeEdge": "eYIIGPJ_t-ovi0ubTtEK-55"
+      },
+      "yesLabel": "Evet",
+      "noLabel": "Hayır",
+      "next": "CXghpya8LGuQHWCAI0yS-35",
+      "alternative": "eYIIGPJ_t-ovi0ubTtEK-54"
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-54",
+      "phase": "p4",
+      "title": "Fasoncu mu, içerik mi?",
+      "type": "decision",
+      "description": "fasoncu mu içerik mi\n\nKaynak şemada bu kararın çıkış okları çizilmemiş. Fasoncu ve içerik yollarının hedefleri Düzenle ekranından belirlenmeli.",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "fasoncu mu içerik mi"
+      }
+    },
+    {
+      "id": "CXghpya8LGuQHWCAI0yS-35",
+      "phase": "p4",
+      "title": "Ana anlaşma ve numune verisi",
+      "type": "process",
+      "description": "ana anlaşma\nnumune verisi gelsin",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "ana anlaşma\nnumune verisi gelsin",
+        "nextEdge": "CXghpya8LGuQHWCAI0yS-43"
+      },
+      "next": "CXghpya8LGuQHWCAI0yS-42"
+    },
+    {
+      "id": "CXghpya8LGuQHWCAI0yS-42",
+      "phase": "p4",
+      "title": "Xbar",
+      "type": "decision",
+      "description": "xbar",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "xbar",
+        "nextEdge": "CXghpya8LGuQHWCAI0yS-46",
+        "alternativeEdge": "eYIIGPJ_t-ovi0ubTtEK-23"
+      },
+      "yesLabel": "Evet",
+      "noLabel": "Hayır",
+      "next": "CXghpya8LGuQHWCAI0yS-45",
+      "alternative": "CXghpya8LGuQHWCAI0yS-35"
+    },
+    {
+      "id": "CXghpya8LGuQHWCAI0yS-45",
+      "phase": "p4",
+      "title": "Sızdırmazlık test sonuçları ve sevk irsaliyesi",
+      "type": "process",
+      "description": "sızdırmazlık test sonuçları ve sevk irsaliyesi",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "sızdırmazlık test sonuçları ve sevk irsaliyesi",
+        "nextEdge": "fiqQq_olno6sentyyfcR-5"
+      },
+      "next": "fiqQq_olno6sentyyfcR-2"
+    },
+    {
+      "id": "fiqQq_olno6sentyyfcR-2",
+      "phase": "p4",
+      "title": "Spesifikasyon limitleri ve NDA",
+      "type": "process",
+      "description": "spesification limitleri\nverildi nda imzanlandı\n\nKaynak şema notu: bize veri göndermesi.",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "spesification limitleri\nverildi nda imzanlandı",
+        "nextEdge": "fiqQq_olno6sentyyfcR-6"
+      },
+      "next": "CXghpya8LGuQHWCAI0yS-47"
+    },
+    {
+      "id": "CXghpya8LGuQHWCAI0yS-47",
+      "phase": "p5",
+      "title": "Talep tahmini",
+      "type": "process",
+      "description": "talep tahmini",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "talep tahmini",
+        "nextEdge": "eYIIGPJ_t-ovi0ubTtEK-2"
+      },
+      "next": "eYIIGPJ_t-ovi0ubTtEK-1"
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-1",
+      "phase": "p5",
+      "title": "Aylık SOP hazırlanması",
+      "type": "process",
+      "description": "aylık sop hazırlandı\nsürecin hatasız yürütülmesi",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "aylık sop hazırlandı\nsürecin hatasız yürütülmesi",
+        "nextEdge": "eYIIGPJ_t-ovi0ubTtEK-4"
+      },
+      "next": "eYIIGPJ_t-ovi0ubTtEK-3"
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-3",
+      "phase": "p6",
+      "title": "Hammaddelerin fasoncuya gelişi ve karantina",
+      "type": "process",
+      "description": "raw materialler fasoncuya gelir ve karantinaya alınır",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "raw materialler fasoncuya gelir ve karantinaya alınır",
+        "nextEdge": "eYIIGPJ_t-ovi0ubTtEK-8"
+      },
+      "next": "eYIIGPJ_t-ovi0ubTtEK-7"
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-7",
+      "phase": "p6",
+      "title": "Belgeler tam mı, COA’ya uygun mu?",
+      "type": "decision",
+      "description": "belgeler tam mı ?\ncoa ya uygyun mu?",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "belgeler tam mı ?\ncoa ya uygyun mu?",
+        "nextEdge": "eYIIGPJ_t-ovi0ubTtEK-19",
+        "alternativeEdge": "eYIIGPJ_t-ovi0ubTtEK-10"
+      },
+      "yesLabel": "Evet",
+      "noLabel": "Hayır",
+      "next": "eYIIGPJ_t-ovi0ubTtEK-18",
+      "alternative": "eYIIGPJ_t-ovi0ubTtEK-9"
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-9",
+      "phase": "p6",
+      "title": "Karantina ya da bekleme",
+      "type": "process",
+      "description": "karantina ya da bekleme\n\nKaynak şemadaki iki çıkış korunmuştur: sorun kontrolüne ilerleme ve belge kontrolüne geri dönüş.",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "karantina ya da bekleme",
+        "nextEdge": "eYIIGPJ_t-ovi0ubTtEK-12",
+        "alternativeEdge": "eYIIGPJ_t-ovi0ubTtEK-15"
+      },
+      "next": "eYIIGPJ_t-ovi0ubTtEK-11",
+      "alternative": "eYIIGPJ_t-ovi0ubTtEK-7",
+      "noLabel": "Belge kontrolüne dön"
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-11",
+      "phase": "p6",
+      "title": "Sorun düzeldi mi?",
+      "type": "decision",
+      "description": "sorun düzeldi mi?",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "sorun düzeldi mi?",
+        "nextEdge": "eYIIGPJ_t-ovi0ubTtEK-20",
+        "alternativeEdge": "eYIIGPJ_t-ovi0ubTtEK-14"
+      },
+      "yesLabel": "Evet",
+      "noLabel": "Hayır",
+      "next": "eYIIGPJ_t-ovi0ubTtEK-18",
+      "alternative": "eYIIGPJ_t-ovi0ubTtEK-13"
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-13",
+      "phase": "p6",
+      "title": "Hammadde iade",
+      "type": "process",
+      "description": "hammadde iade",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "hammadde iade"
+      }
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-18",
+      "phase": "p7",
+      "title": "Paketleme",
+      "type": "process",
+      "description": "paketleme",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "paketleme",
+        "nextEdge": "eYIIGPJ_t-ovi0ubTtEK-30"
+      },
+      "next": "eYIIGPJ_t-ovi0ubTtEK-29"
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-29",
+      "phase": "p8",
+      "title": "Müşteriye teslim",
+      "type": "process",
+      "description": "müşteriye teslim",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "müşteriye teslim",
+        "nextEdge": "eYIIGPJ_t-ovi0ubTtEK-32"
+      },
+      "next": "eYIIGPJ_t-ovi0ubTtEK-31"
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-31",
+      "phase": "p9",
+      "title": "Geri bildirim toplama",
+      "type": "process",
+      "description": "geri bildirim toplama",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "geri bildirim toplama",
+        "nextEdge": "eYIIGPJ_t-ovi0ubTtEK-34"
+      },
+      "next": "eYIIGPJ_t-ovi0ubTtEK-33"
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-33",
+      "phase": "p9",
+      "title": "Şikâyet ve iade var mı?",
+      "type": "decision",
+      "description": "şikayet ve iade var mı",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "şikayet ve iade var mı",
+        "nextEdge": "eYIIGPJ_t-ovi0ubTtEK-42",
+        "alternativeEdge": "eYIIGPJ_t-ovi0ubTtEK-37"
+      },
+      "yesLabel": "Evet",
+      "noLabel": "Hayır",
+      "next": "eYIIGPJ_t-ovi0ubTtEK-41",
+      "alternative": "eYIIGPJ_t-ovi0ubTtEK-36"
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-41",
+      "phase": "p9",
+      "title": "Müşteri memnuniyetini artırma",
+      "type": "process",
+      "description": "müşteri memnuniyetini arttırma",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "müşteri memnuniyetini arttırma",
+        "nextEdge": "eYIIGPJ_t-ovi0ubTtEK-57"
+      },
+      "next": "eYIIGPJ_t-ovi0ubTtEK-56"
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-56",
+      "phase": "p9",
+      "title": "FMEA ve balık kılçığı analizi",
+      "type": "process",
+      "description": "FMEA yapılır\nfishbone\n\nKaynak şemada bu adımdan sonraki bağlantı çizilmemiş; devam adımı belirtilmeli.",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "FMEA yapılır\nfishbone"
+      }
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-36",
+      "phase": "p9",
+      "title": "Boş şişe ve iade",
+      "type": "process",
+      "description": "boş şie ve iade",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "boş şie ve iade",
+        "nextEdge": "eYIIGPJ_t-ovi0ubTtEK-48"
+      },
+      "next": "eYIIGPJ_t-ovi0ubTtEK-47"
+    },
+    {
+      "id": "eYIIGPJ_t-ovi0ubTtEK-47",
+      "phase": "p9",
+      "title": "END",
+      "type": "process",
+      "description": "end",
+      "owner": "",
+      "tool": "",
+      "source": {
+        "file": "flowchart.drawio",
+        "originalText": "end"
+      }
+    }
   ]
 }
