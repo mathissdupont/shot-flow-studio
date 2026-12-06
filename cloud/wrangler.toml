@@ -1,0 +1,16 @@
+name = "shot-flow-sync"
+main = "worker.mjs"
+compatibility_date = "2026-12-06"
+account_id = "626189329f45b1a216775fe4c45e7680"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://mathissdupont.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shot-flow-studio"
+database_id = "0ce6e61b-5a13-44ba-9d7c-71263569d428"
+migrations_dir = "migrations"
+
+# Use Workers Free and D1 Free; no paid products or automatic plan upgrades.

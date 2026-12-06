@@ -30,6 +30,7 @@ try{
  const evaluate=async expression=>{const result=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,userGesture:true});assert(!result.exceptionDetails,JSON.stringify(result.exceptionDetails));return result.result.value};
  const waitFor=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await sleep(50)}throw Error('Timed out: '+expression)};
  const upload=async file=>{await evaluate("document.getElementById('drawio-message').textContent='';document.getElementById('toast').textContent=''");const {root:doc}=await cdp('DOM.getDocument');const {nodeId}=await cdp('DOM.querySelector',{nodeId:doc.nodeId,selector:'#import-file'});await cdp('DOM.setFileInputFiles',{nodeId,files:[file]});await waitFor("document.getElementById('import-file').value===''")};
+ const setField=(id,value)=>evaluate(`(()=>{const input=document.getElementById(${JSON.stringify(id)});input.value=${JSON.stringify(String(value))};input.dispatchEvent(new Event('input',{bubbles:true}))})()`);
  await cdp('Runtime.enable');await cdp('Page.enable');await cdp('Network.enable');await cdp('Page.setInterceptFileChooserDialog',{enabled:true});
  await cdp('Page.navigate',{url:pathToFileURL(path.join(root,'index.html')).href});await waitFor("document.querySelectorAll('.node').length===35");
  await evaluate("document.getElementById('upload-button').click()");await waitFor('true');assert.equal(fileChooserCount,1,'Main upload button opens file picker.');
@@ -52,8 +53,34 @@ try{
  assert.equal(await evaluate("document.querySelectorAll('#drawio-svg .drawio-edge').length"),1);
  assert((await evaluate("document.getElementById('drawio-svg').getAttribute('viewBox')")).startsWith('-'));
  await upload(fixture('standalone.xml',model()));assert.equal(await evaluate("document.querySelectorAll('#drawio-svg .drawio-cell').length"),2);
+ await setField('drawio-text','Düzenlenen adım <b>özel metin</b>');
+ await waitFor("document.querySelector('#drawio-svg [data-cell-id=a] title').textContent.includes('Düzenlenen adım')");
+ await waitFor("document.getElementById('drawio-save-status').textContent.includes('otomatik kaydedildi')");
+ await evaluate("document.getElementById('drawio-undo').click()");assert.equal(await evaluate("document.querySelector('#drawio-svg [data-cell-id=a] title').textContent"),'Başlangıç');
+ await evaluate("document.getElementById('drawio-redo').click()");assert((await evaluate("document.querySelector('#drawio-svg [data-cell-id=a] title').textContent")).includes('Düzenlenen adım'));
+ await setField('drawio-width',220);await setField('drawio-height',90);await setField('drawio-shape','diamond');await evaluate("document.getElementById('drawio-apply').click()");
+ assert.equal(await evaluate("document.querySelector('#drawio-svg [data-cell-id=a] polygon')!==null"),true);
+ assert.equal(await evaluate("document.getElementById('drawio-width').value"),'220');
+ await evaluate("document.querySelector('#drawio-svg [data-cell-id=a]').scrollIntoView({block:'center',inline:'center'})");
+ const drag=await evaluate("(()=>{const box=document.querySelector('#drawio-svg [data-cell-id=a]').getBoundingClientRect();return {x:box.x+box.width/2,y:box.y+box.height/2,scale:document.getElementById('drawio-svg').getScreenCTM().a,beforeX:Number(document.getElementById('drawio-x').value),beforeY:Number(document.getElementById('drawio-y').value)}})()");
+ await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:drag.x,y:drag.y});await cdp('Input.dispatchMouseEvent',{type:'mousePressed',x:drag.x,y:drag.y,button:'left',clickCount:1});await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:drag.x+60,y:drag.y+30,button:'left',buttons:1});await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',x:drag.x+60,y:drag.y+30,button:'left',clickCount:1});
+ assert.equal(await evaluate("Number(document.getElementById('drawio-x').value)"),Math.round(drag.beforeX+60/drag.scale));
+ await evaluate("document.getElementById('drawio-add-node').click()");assert.equal(await evaluate("document.querySelectorAll('#drawio-svg .drawio-cell').length"),3);
+ const newNode=await evaluate("document.querySelector('#drawio-svg .drawio-selected').dataset.cellId");
+ await evaluate("document.getElementById('drawio-add-edge').click()");assert.equal(await evaluate("document.querySelectorAll('#drawio-svg .drawio-edge').length"),2);
+ await setField('drawio-target','b');await evaluate("document.getElementById('drawio-apply').click();document.getElementById('drawio-delete').click()");assert.equal(await evaluate("document.querySelectorAll('#drawio-svg .drawio-edge').length"),1);
+ await evaluate("document.getElementById('drawio-undo').click()");assert.equal(await evaluate("document.querySelectorAll('#drawio-svg .drawio-edge').length"),2);
+ await evaluate(`document.querySelector('#drawio-svg [data-cell-id="${newNode}"]').dispatchEvent(new MouseEvent('click'));document.getElementById('drawio-delete').click()`);assert.equal(await evaluate("document.querySelectorAll('#drawio-svg .drawio-cell').length"),2);assert.equal(await evaluate("document.querySelectorAll('#drawio-svg .drawio-edge').length"),1);
+ await waitFor("document.getElementById('drawio-save-status').textContent.includes('otomatik kaydedildi')");
+ await cdp('Page.reload');await waitFor("document.getElementById('drawio-dialog').open&&document.querySelector('#drawio-svg [data-cell-id=a] title')?.textContent.includes('Düzenlenen adım')");
+ assert.equal(await evaluate("document.querySelector('#drawio-svg [data-cell-id=a] polygon')!==null"),true,'Shape and edits survive a reload.');
+ assert(await evaluate("document.getElementById('drawio-drafts').options.length>=3"),'Previously imported files remain available as separate drafts.');
+ await evaluate("window.editorDownloads=[];const originalEditorURL=URL.createObjectURL.bind(URL);URL.createObjectURL=blob=>{window.editorDownloads.push(blob);return originalEditorURL(blob)};HTMLAnchorElement.prototype.click=function(){};document.getElementById('drawio-download').click()");
+ const roundtrip=await evaluate('window.editorDownloads.at(-1).text()');assert(roundtrip.includes('Düzenlenen adım'));await upload(fixture('roundtrip.drawio',roundtrip));assert.equal(await evaluate("document.querySelector('#drawio-svg [data-cell-id=a] polygon')!==null"),true);
  const branches='<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="group" parent="1" vertex="1" style="group;"><mxGeometry x="200" y="100" width="600" height="400" as="geometry"/></mxCell><object id="decision" label="Üç yol"><mxCell parent="group" vertex="1" style="rhombus;"><mxGeometry x="40" y="20" width="120" height="80" as="geometry"/></mxCell></object>'+[0,1,2].map(i=>`<mxCell id="node${i}" parent="group" vertex="1" value="Yol ${i}"><mxGeometry x="${i*180}" y="200" width="120" height="60" as="geometry"/></mxCell><mxCell id="edge${i}" parent="group" edge="1" source="decision" target="node${i}" value="Dal ${i}"><mxGeometry relative="1" as="geometry"/></mxCell>`).join('')+'</root></mxGraphModel>';
  await upload(fixture('branches.xml',branches));assert.equal(await evaluate("document.querySelectorAll('#drawio-svg .drawio-edge').length"),3);assert.equal(await evaluate("document.querySelector('#drawio-svg [data-cell-id=decision] polygon').getAttribute('points').split(' ')[0]"),'300,120');
+ await evaluate("document.querySelector('#drawio-svg [data-cell-id=decision]').dispatchEvent(new MouseEvent('click'))");await setField('drawio-text','Güncel karar');await evaluate("document.getElementById('drawio-apply').click();document.getElementById('drawio-download').click()");
+ const wrapped=await evaluate('window.editorDownloads.at(-1).text()');assert(wrapped.includes('label="Güncel karar"'),'Wrapped userObject labels are updated in their original representation.');assert(wrapped.includes('id="group"'));await upload(fixture('wrapped-roundtrip.drawio',wrapped));assert.equal(await evaluate("document.querySelectorAll('#drawio-svg .drawio-edge').length"),3,'All branches survive editing and round trips.');
  await upload(fixture('unsafe.drawio',model('&lt;img src=&quot;https://example.invalid/leak&quot; onerror=&quot;window.uploadPwned=1&quot;&gt;Güvenli metin&lt;script&gt;window.uploadPwned=1&lt;/script&gt;')));
  assert.equal(await evaluate('window.uploadPwned||0'),0);assert.equal(await evaluate("document.querySelectorAll('#drawio-svg image,#drawio-svg img,#drawio-svg script,#drawio-svg foreignObject').length"),0);
  assert(!requests.some(url=>url.includes('example.invalid')),'Uploaded HTML labels never fetch external assets.');
@@ -69,7 +96,7 @@ try{
   ['empty.drawio','','dosya boş'],
   ['not-drawio.xml','<hello/>','Draw.io şeması değil'],
   ['broken-compressed.drawio','<mxfile><diagram>!!!!</diagram></mxfile>','Sıkıştırılmış'],
-  ['large.drawio',' '.repeat(2*1024*1024+1),'2 MB'],
+  ['large.drawio',' '.repeat(8*1024*1024+1),'8 MB'],
   ['bomb.drawio',`<mxfile><diagram>${deflateRawSync(Buffer.from('A'.repeat(8*1024*1024+1))).toString('base64')}</diagram></mxfile>`,'8 MB'],
  ]){await upload(fixture(name,content));assert((await evaluate("document.getElementById('drawio-message').textContent")).includes(message),name);assert.equal(await evaluate("document.querySelectorAll('#drawio-svg .drawio-cell').length"),2,'Invalid uploads preserve the previous diagram.')}
  await evaluate("document.getElementById('drawio-dialog').close();document.getElementById('open-drawio').click()");assert(await evaluate("document.getElementById('drawio-dialog').open"));
@@ -78,5 +105,5 @@ try{
  const project=JSON.parse(fs.readFileSync(path.join(root,'project.json'),'utf8'));project.title='Arkadaşımın projesi';
  await evaluate('window.confirm=()=>false');await upload(fixture('project.json',JSON.stringify(project)));assert.notEqual(await evaluate("document.getElementById('project-title').textContent"),project.title);
  await evaluate('window.confirm=()=>true');await upload(path.join(temp,'project.json'));assert.equal(await evaluate("document.getElementById('project-title').textContent"),project.title);assert.equal(await evaluate("document.getElementById('drawio-dialog').open"),false);
- assert.deepEqual(errors,[]);console.log('PASS: Real and compressed multi-page Draw.io uploads, original positions, 39 edges, zoom, file pickers, HTML label safety, invalid/oversized inputs, mobile layout and JSON imports.');
+ assert.deepEqual(errors,[]);console.log('PASS: Draw.io uploads and editing, autosave and reload, independent drafts, undo/redo, resize, drag, connections, deletion, XML round trips, wrapped metadata, compressed pages, safe labels, mobile and JSON imports.');
 }finally{if(socket?.readyState===WebSocket.OPEN)socket.send(JSON.stringify({id:999999,method:'Browser.close'}));socket?.close();browser.kill()}

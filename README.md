@@ -7,14 +7,37 @@ Başlangıç içeriği, depodaki `flowchart.drawio` dosyasından aktarılmışt�
 ## Kendi dosyanızı yükleme
 
 1. Üst menüden **Dosya yükle** düğmesine basın.
-2. Kendi `.drawio` veya Draw.io’dan kaydedilmiş `.xml` dosyanızı seçin. Şema ayrı bir görüntüleme ekranında açılır; mevcut proje taslağınız değişmez.
-3. Çok sayfalı dosyalarda **Sayfa** listesini kullanın. **Genişliğe sığdır**, **Tamamını sığdır** ve yakınlaştırma düğmeleriyle sunum yapın. Bir kutuya tıklayınca tam metni altta görünür; **SVG indir** ile açık sayfayı kaydedebilirsiniz.
+2. Kendi `.drawio` veya Draw.io’dan kaydedilmiş `.xml` dosyanızı seçin. Şema düzenleyicide açılır; ana ekrandaki örnek proje değişmez.
+3. Bir kutuya tıklayıp sağ panelden metnini, şeklini, renklerini, konumunu ve boyutunu değiştirin. Kutuları sürükleyerek de taşıyabilirsiniz. Yazdığınız değişiklikler kısa bir beklemeden sonra otomatik uygulanır; **Kaydet** düğmesi beklemeden uygular.
+4. **Kutu ekle**, **Bağlantı ekle** ve **Öğeyi sil** ile akışı değiştirin. Bir oku seçtiğinizde başlangıç/hedef kutularını ve etiketini düzenleyebilirsiniz. **Geri al / Yinele** işlem geçmişini kullanır.
+5. Çok sayfalı dosyalarda **Sayfa** listesini kullanın. **Genişliğe sığdır**, **Tamamını sığdır** ve yakınlaştırma düğmeleriyle sunum yapın. **.drawio indir** tüm sayfaları güncel ve yeniden düzenlenebilir dosya olarak verir; **SVG indir** açık sayfanın görselini indirir.
 
-Normal ve sıkıştırılmış Draw.io dosyaları desteklenir. Görüntüleyici konumları, temel akış şekillerini, metinleri, renkleri ve okların kontrol noktalarını kullanır. Özel ikonlar/şekiller temel kutu olarak gösterilebilir; haricî görseller yüklenmez. Bu ekran görüntüleme içindir; Draw.io dosyasını düzenlemek için kendi Draw.io düzenleyicinizi kullanın. **Kapat** mevcut projenize döner; **Yüklenen şema** dosyayı aynı oturumda yeniden açar.
+Normal ve sıkıştırılmış Draw.io dosyaları desteklenir. Düzenleyici asıl XML modelini değiştirir; diğer sayfalar, ek alanlar ve değiştirilmemiş özel şekil tanımları indirilen dosyada korunur. Ekranda temel akış şekilleri gösterilir; özel ikonlar/şekiller temel kutu olarak görünebilir, haricî görseller yüklenmez. **Kapat** ana projenize döner; **Yüklenen şema** düzenleyiciyi yeniden açar.
 
-Dosya boyutu en fazla 2 MB, sıkıştırma açıldıktan sonra toplam içerik en fazla 8 MB, sayfa sayısı en fazla 30 ve her sayfa en fazla 5.000 öğe olabilir. Dosya tarayıcıda işlenir; sunucuya yüklenmez ve sayfa yenilenince yeniden seçilmelidir. Diğer ziyaretçilerin ekranı değişmez.
+Dosya boyutu ve sıkıştırma açıldıktan sonraki içerik en fazla 8 MB, sayfa sayısı en fazla 30 ve her sayfa en fazla 5.000 öğe olabilir. Yüklenen her dosya için ayrı bir tarayıcı taslağı tutulur. Sayfayı yenileyince son taslak geri gelir; önceki dosyaları **Kayıtlı taslak** listesinden açabilirsiniz. Tarayıcı verileri silinebilir; **.drawio indir** ile ayrıca dosya yedeği alın.
 
 Aynı düğmeden uygulamanın daha önce dışa aktardığı `project.json` yedeği de yüklenebilir. JSON içe aktarımı onaydan sonra düzenlenebilir tarayıcı taslağının yerine geçer; kendi verinizi korumak için önce dışa aktarın.
+
+## Otomatik bulut kaydı ve paylaşım
+
+Yayımlanan HTTPS sitesinde yüklenen Draw.io dosyaları Cloudflare Worker + D1 veritabanına otomatik kaydedilir. Kayıt durumunu düzenleyicinin üstünde görün. **Buluta kaydedildi** mesajı başarıyla tamamlanan kaydı belirtir. İnternet bağlantısı yoksa yerel taslak korunur; bağlantı geldiğinde veya **Buluta şimdi kaydet** ile tekrar denenir.
+
+**Düzenleme bağlantısını kopyala** ile aynı şemayı başka cihazda açabilir veya arkadaşınızla paylaşabilirsiniz. Bağlantı bir düzenleme anahtarı içerir; bu bağlantıya sahip kişiler şemayı okuyup düzenleyebilir. Başka cihazda açmak için bağlantıyı saklayın. Şemalar herkese açık bir listede gösterilmez. Eş zamanlı iki farklı düzenleme çakışırsa eski sürüm yenisinin üstüne yazılmaz: **Buluttaki sürümü aç** veya **Yeni bulut kopyası** seçenekleri sunulur. Önceki yerel sürüm kayıtlı taslaklarda korunur; bu sistem canlı ortak düzenleme/cursor senkronizasyonu sunmaz.
+
+Bulut dosyası en fazla 1,5 MB olabilir; daha büyük dosyalar cihazda düzenlenebilir ve indirilebilir. Cloudflare Workers Free ve D1 Free kullanılır; ücretli plana geçiş yapılmaz. Hizmetin ücretsiz kotaları dolarsa bulut istekleri hata verir, yerel düzenleme ve dosya indirme çalışmaya devam eder. Küçük ekip kurulumu ayrıca toplam 200 kayıt, günde 100 yeni kayıt ve aynı IP için günde 20 yeni kayıt sınırı uygular; mevcut kayıtları güncellemek bu oluşturma sınırlarından etkilenmez.
+
+`file://` ile açılan bağımsız HTML çevrimdışı düzenleme ve tarayıcı kaydı kullanır. Bulut için GitHub Pages adresini açın. Ana ekrandaki örnek proje/JSON düzenleyicisi önceki tarayıcı taslağı ve dışa aktarma akışını kullanmaya devam eder; bulut kaydı yüklenen Draw.io dosyaları içindir.
+
+### Bulut servisinin bakımı
+
+Kaynaklar `cloud/worker.mjs`, D1 şeması `cloud/migrations/` ve dağıtım ayarları `cloud/wrangler.toml` içindedir. Servis adresi `template.html` içindeki `DRAWIO_CLOUD_ENDPOINT` değerindedir. Farklı GitHub Pages hesabına/alan adına taşırken Worker'ın `ALLOWED_ORIGIN` ayarını da güncelleyin.
+
+```powershell
+npx wrangler d1 migrations apply shot-flow-studio --remote --config cloud/wrangler.toml
+npx wrangler deploy --config cloud/wrangler.toml
+```
+
+Veritabanında düzenleme anahtarının SHA-256 özeti tutulur; açık anahtar sunucuya Authorization başlığıyla gönderilir ve paylaşım bağlantısının fragment bölümünde taşınır. Cloudflare hesap token'ları ön yüz dosyalarına veya depoya yazılmaz.
 
 ## Draw.io kaynağını güncelleme
 
@@ -32,7 +55,7 @@ Aktarımda özgün kutu metinleri ve kimlikleri korunur; başlıkların yazımı
 
 Kaynakta **“Fasoncu mu, içerik mi?” kararının çıkışları** ve **FMEA / balık kılçığı adımının devamı** çizilmemiştir. Bu iki adımın açıklamasında eksik bağlantı notu bulunur; hedefleri Düzenle ekranından belirleyebilirsiniz. Kaynaktaki panel puanı eşiği aynen aktarılmıştır; şema, testlerin tamamlandığı anlamına gelmez. Shot isimleri kaynakta bulunmadığından Shot A/B/C olarak bırakılmıştır.
 
-## Hızlı kullanım
+## Ana örnek projenin kullanımı
 
 1. `index.html` dosyasını tarayıcıda açın.
 2. **Düzenle** düğmesine basın ve bir kutu seçin.
@@ -40,7 +63,7 @@ Kaynakta **“Fasoncu mu, içerik mi?” kararının çıkışları** ve **FMEA 
 4. Her shot için ayrı açıklama yazabilirsiniz. Boş bırakılan shot açıklaması, ortak açıklamayı kullanır.
 5. Adım ekleyebilir, silebilir, sıralayabilir ve bağlantı hedeflerini değiştirebilirsiniz. Aşama adları/renkleri ve proje başlığı da değiştirilebilir.
 
-**Düzenlemeler önce yalnızca o tarayıcıda saklanır. Siteyi ziyaret eden diğer kişiler değişiklikleri kendiliğinden görmez.**
+**Bu bölüm ana ekrandaki örnek projeyi anlatır; onun düzenlemeleri tarayıcı taslağına kaydolur. Kendi Draw.io dosyanız için yukarıdaki otomatik bulut kaydını kullanın.**
 
 ## GitHub Pages ile yayımlama
 
@@ -58,7 +81,7 @@ Güncellemek için web ekranından **Dışa aktar → Güncel siteyi indir** se�
 - **Jupyter kaynağını indir:** Güncel veriyi ve web şablonunu içinde taşıyan bağımsız `proje.ipynb`. Jupyter'de hücreleri sırayla çalıştırmak yeni `index.html` ve `project.json` üretir. İnternet veya ek Python paketi gerekmez.
 - Depodaki başlangıç `proje.ipynb` dosyası `project.json` ve `template.html` dosyalarını okuyarak aynı siteyi üretir. Proje klasöründe çalıştırın.
 - Terminalden aynı notebook'un build hücresini çalıştırmak için: `python tools/build.py`.
-- Kontroller: `node tools/check.mjs`. Dosya yükleme ve tarayıcı kontrolleri için `node tools/check_browser.mjs`; gerekirse Chrome/Chromium konumunu `SHOT_CHROME` ortam değişkeniyle belirtin. Ek npm paketi gerekmez.
+- Kontroller: `node tools/check.mjs`, `node tools/check_browser.mjs`, `node tools/check_cloud.mjs` ve `node tools/check_cloud_browser.mjs`. Tarayıcı kontrollerinde gerekirse Chrome/Chromium konumunu `SHOT_CHROME` ortam değişkeniyle belirtin. Bulut testleri Node.js 24'ün SQLite desteğini kullanır; ek npm paketi ve üretim veritabanına yazma gerekmez.
 
 Web'de düzenledikten sonra yalnızca `index.html` güncellenirse depodaki `project.json` eski kalır. Jupyter ile yeniden üretmeyi planlıyorsanız **veriyi de indirip depoda güncelleyin** veya web'den indirdiğiniz bağımsız notebook'u kullanın.
 
@@ -73,6 +96,6 @@ Web'de düzenledikten sonra yalnızca `index.html` güncellenirse depodaki `proj
 
 ## Kapsam
 
-İçerik, kaynak Draw.io şemasındaki ürün geliştirme, fasoncu seçimi, pilot üretim, hammadde kabulü, paketleme, teslimat ve geri bildirim akışını içerir. Reçete, sağlık iddiası veya tamamlanmış analiz sonucu sunmaz. Kalite aracı isimleri, o analizin tamamlandığı anlamına gelmez. Düzenleme ekranı yerel bir araçtır; kimlik doğrulamalı ortak çalışma sistemi değildir. Site üzerinden GitHub'a otomatik yazılmaz.
+İçerik, kaynak Draw.io şemasındaki ürün geliştirme, fasoncu seçimi, pilot üretim, hammadde kabulü, paketleme, teslimat ve geri bildirim akışını içerir. Reçete, sağlık iddiası veya tamamlanmış analiz sonucu sunmaz. Kalite aracı isimleri, o analizin tamamlandığı anlamına gelmez. Ana örnek proje tarayıcı taslağı kullanır. Yüklenen Draw.io dosyaları ayrı düzenleyicide yerel ve bulut kaydı kullanır; paylaşım düzenleme bağlantısıyla yapılır. Site üzerinden GitHub'a otomatik yazılmaz.
 
-HTML dosyası dış kitaplık, CDN, font veya sunucu kullanmaz; internet olmadan da açılır. Proje verileri tarayıcıdan haricî bir servise gönderilmez. GitHub'da yayımladığınız dosyalar seçtiğiniz deponun ve Pages yayınının erişim koşullarına tabidir.
+HTML dosyası dış kitaplık, CDN veya font kullanmaz; internet olmadan da açılır. HTTPS yayındaki Draw.io düzenleyicisi dosya içeriğini otomatik bulut kaydı için Cloudflare servisine gönderir. Yerel HTML ve ana örnek projenin taslağı tarayıcıda çalışır. GitHub'da yayımladığınız dosyalar seçtiğiniz deponun ve Pages yayınının erişim koşullarına tabidir.
